@@ -1,5 +1,21 @@
 # worlde-solver
 rust... need i say more?
+o
+
+
+# how to use
+s0 a0 l1 e1 t0
+Word { score: 62, word: "fleck" }
+f0 l1 e1 c0 k0
+Word { score: 62, word: "bugle" }
+b0 u0 g0 l2 e1
+Word { score: 55, word: "reply" }
+
+your letter followed by 0 for gray 1 yellow and 2 green
+then just keep going
+W 
+
+--- 
 
 IF YOURE EVER CONFUSED ABOUT LIFETIMES 
 

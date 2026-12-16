@@ -73,31 +73,36 @@ impl Scorer {
         CHAR_FREQ[*c as usize - 'a' as usize]
     }
 
+    pub fn get_next(&self) -> &Word {
+        return self.slice.peek().expect("there are no words left.");
+    }
+
     /**
      * Take the hints, and invalidate words from the slice
      */
     pub fn invalidate(&mut self) {
-        unimplemented!()
+        self.slice
+            .retain(|entry| Self::is_valid(&self.hints, &entry.word));
     }
 
-    pub fn is_valid(&self, word: &str) -> bool {
+    pub fn is_valid(hints: &Constraints, word: &str) -> bool {
         let mut counts = [0u8; 26];
 
         for (i, c) in word.chars().enumerate() {
             let c_idx = c as usize - 'a' as usize;
 
-            if self.hints.allowed[i] & (1u32 << c_idx) == 0 {
+            if hints.allowed[i] & (1u32 << c_idx) == 0 {
                 return false;
             }
 
             counts[c_idx] += 1;
 
-            if counts[c_idx] > self.hints.max_count[c_idx] {
+            if counts[c_idx] > hints.max_count[c_idx] {
                 return false;
             }
         }
         for i in 0..26 {
-            if counts[i] < self.hints.min_count[i] {
+            if counts[i] < hints.min_count[i] {
                 return false;
             }
         }
@@ -136,5 +141,6 @@ impl Scorer {
                 self.hints.max_count[i] = self.hints.max_count[i].min(matched[i]);
             }
         }
+        self.invalidate();
     }
 }

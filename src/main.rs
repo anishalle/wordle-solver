@@ -14,26 +14,28 @@ fn main() {
     let mut scorer = scorer::Scorer::with_vocab(v);
     scorer.init_slice();
 
-    let mut input = String::new();
-    io::stdin().read_line(&mut input).unwrap();
-    println!("{}", &input);
+    loop {
+        let mut input = String::new();
+        io::stdin().read_line(&mut input).unwrap();
 
-    let mut x: Vec<vocab::Letter> = Vec::new();
-    for (i, letter) in input.split(" ").enumerate() {
-        let mut chars = letter.chars();
-        let l = vocab::Letter {
-            letter: String::from(chars.next().unwrap()),
-            state: match chars.next().unwrap() {
-                '0' => vocab::State::GRAY,
-                '1' => vocab::State::YELLOW,
-                '2' => vocab::State::GREEN,
-                _ => panic!("only 0 1 or 2 in guesses"),
-            },
-            index: i,
-        };
-        x.push(l);
+        let mut x: Vec<vocab::Letter> = Vec::new();
+        for (i, letter) in input.split(" ").enumerate() {
+            let mut chars = letter.chars();
+            let l = vocab::Letter {
+                letter: String::from(chars.next().unwrap()),
+                state: match chars.next().unwrap() {
+                    '0' => vocab::State::GRAY,
+                    '1' => vocab::State::YELLOW,
+                    '2' => vocab::State::GREEN,
+                    _ => panic!("only 0 1 or 2 in guesses"),
+                },
+                index: i,
+            };
+            x.push(l);
+        }
+        scorer.guess(x.try_into().expect("only Letters of size 5"));
+        println!("{:?}", scorer.get_next());
     }
-    scorer.guess(x.try_into().expect("only Letters of size 5"));
 
     //now that we have guesses, we need to score our possible responses
 }
