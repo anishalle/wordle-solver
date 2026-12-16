@@ -13,16 +13,22 @@ pub enum State {
 pub struct Letter {
     pub letter: String,
     pub state: State,
+    pub index: usize, //the place in which the letter resides
 }
 
-#[derive(Default)]
-pub struct Vocab<'a> {
+#[derive(Eq, PartialEq, Ord, PartialOrd, Debug)]
+pub struct Word {
+    pub score: u32, //order by score
+    pub word: String,
+}
+
+#[derive(Default, Debug)]
+pub struct Vocab {
     pub main_list: Vec<String>,
     pub extended_list: Vec<String>,
-    pub valid_slice: Vec<&'a String>,
 }
 
-impl Vocab<'_> {
+impl Vocab {
     pub fn parse(&mut self, file: &mut File, is_main: bool) {
         let mut content = String::new();
         file.read_to_string(&mut content).unwrap();

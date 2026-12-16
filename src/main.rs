@@ -11,14 +11,15 @@ fn main() {
     v.parse(&mut main_list, true);
     v.parse(&mut extended_list, false);
 
-    let mut scorer = scorer::Scorer::default();
-    //get guess for now
+    let mut scorer = scorer::Scorer::with_vocab(v);
+    scorer.init_slice();
+
     let mut input = String::new();
     io::stdin().read_line(&mut input).unwrap();
     println!("{}", &input);
 
     let mut x: Vec<vocab::Letter> = Vec::new();
-    for letter in input.split(" ") {
+    for (i, letter) in input.split(" ").enumerate() {
         let mut chars = letter.chars();
         let l = vocab::Letter {
             letter: String::from(chars.next().unwrap()),
@@ -28,15 +29,11 @@ fn main() {
                 '2' => vocab::State::GREEN,
                 _ => panic!("only 0 1 or 2 in guesses"),
             },
+            index: i,
         };
         x.push(l);
     }
     scorer.guess(x.try_into().expect("only Letters of size 5"));
-    println!("{scorer}");
 
     //now that we have guesses, we need to score our possible responses
-    //testing shit
-    for x in &v.main_list {
-        v.valid_slice.push(x);
-    }
 }
