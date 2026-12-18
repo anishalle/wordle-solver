@@ -1,7 +1,7 @@
 use std::fs::File;
 use std::io::Read;
 
-#[derive(Debug)]
+#[derive(Clone, Copy, PartialEq, Debug)]
 pub enum State {
     GREEN,
     YELLOW,
